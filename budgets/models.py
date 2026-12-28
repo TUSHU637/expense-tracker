@@ -28,3 +28,6 @@ class Budget(models.Model):
             #A database CheckConstraint can check columns in its own table, but it cannot use a JOIN to check a column in another table.
         ]
         ordering = ['-year', '-month', '-created_at']
+
+    def __str__(self):
+        return f"{self.category.name} - {self.month}/{self.year} - {self.user.username}"

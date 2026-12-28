@@ -29,4 +29,5 @@ urlpatterns = [
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'), #Accepts a refresh token and returns a new access token if the refresh token is valid
     path('api/', include('transactions.urls')),
     path('api/', include('accounts.urls')),
+    path('api/', include('budgets.urls')),
 ]

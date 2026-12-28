@@ -17,7 +17,16 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path,include
 
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'), #Accepts username and password; returns access and refresh tokens and TokenObtainPairView is a built-in view provided by the Simple JWT package that handles the process of obtaining a pair of JSON Web Tokens (JWTs) for authentication. When a user sends a POST request to this endpoint with their username and password, the view validates the credentials and, if they are correct, generates and returns an access token and a refresh token. The access token is used for authenticating subsequent requests to protected endpoints, while the refresh token can be used to obtain a new access token when the original one expires.
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'), #Accepts a refresh token and returns a new access token if the refresh token is valid
     path('api/', include('transactions.urls')),
+    path('api/', include('accounts.urls')),
 ]

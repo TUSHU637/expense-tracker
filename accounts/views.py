@@ -37,11 +37,15 @@ class LogoutView(APIView):
         try:
             token = RefreshToken(refresh_token)
 
-            if str(token['user_id']) != str(request.user.id):
+            if str(token['user_id']) != str(request.user.id): # now Now both values are converted to strings before comparison.
                 return Response(
                     {"error": "You cannot logout another user's session."},
                     status=status.HTTP_403_FORBIDDEN
                 )
+            
+            #testing
+            print(token['user_id'], type(token['user_id']))
+            print(request.user.id, type(request.user.id))
 
 
            

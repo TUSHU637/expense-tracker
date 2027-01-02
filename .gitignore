@@ -1,12 +1,13 @@
-# Environment variables
-.env
+# Python cache files
+__pycache__/
+*.py[cod]
 
 # Virtual environment
 venv/
 .venv/
 
-# Python generated files
-__pycache__/
+# Environment variables
+.env
 *.py[cod]
 
 # IDE settings
@@ -15,3 +16,4 @@ __pycache__/
 
 # Local database
 db.sqlite3
+
